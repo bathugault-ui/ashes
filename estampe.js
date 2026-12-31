@@ -71,7 +71,7 @@ const stepSea=dt=>{for(const s of SEA){if(s.t<0){s.t+=dt;continue}const a=seaS(s
   if(q.u<.8)for(const e of[...E,...DUM]){const dum=!e.T_;if(s.hits.has(e)||(dum?e.dead:!alive(e)||e.t<.3&&e.st==='spawn'))continue;const dx=e.x-q.x,dz=e.z-q.z,f=dx*S+dz*C,l=dx*C-dz*S,r=dum?.4:e.T_.r;if(abs(l)<q.w*.92+r*.5&&f>-1.4&&f<.75+r){s.hits.add(e);{const o=s.dm?{dm:s.dm,slam:!s.q,nor:1,q:1}:ATK[1];dum?hitD(e,o):hitE(e,o,s.dm?1:.8)}}}
  }SEA=SEA.filter(s=>s.t<s.d)};
 const TIPS=new Map;const tipsOf=(i,L)=>{if(TIPS.has(L))return TIPS.get(L);const o=[];let d=.2,n=0;for(let j=2;j<L.length-3;j++){const a=L[j-1].e,b=L[j].e;d+=hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);if(d>.205){d=0;o.push([j,n++])}}TIPS.set(L,o);return o};
-const drawEst=dt=>{
+const drawEst=dt=>{if(FILM.on)return;
  for(const r of RIBS){const T_=tipsOf(r.i,r.P),big=r.big?1.25:r.sm||1;for(const[j,n]of T_){const p=r.P[j],a=(r.t-p.t)/(r.f*1.12);if(a<0||a>1)continue;const e=xf(r.M,...p.e),b=xf(r.M,...p.b),e2=xf(r.M,...r.P[j+3].e),t=norm(vsub(e2,e)),o=norm(vsub(e,b));let y=norm(cross(cam.z,t));const s0=dot(y,o),mir=(abs(s0)>.12?s0:y[1])<0?-1:1;y=y.map(v=>v*mir);
    const env=sin(PI*min(1,(n+1.2)/(T_.length+1.4))),k=(.20+.26*env)*[1.12,.78,.95][n%3]*big*min(1,a*9)*(1.12-.12*min(1,a*4))*(1-sst(.62,1,a))*(r.v?.30+.70*sst(.1,.6,abs(s0)):1),q=.16*(n%3-1)+a*.5,C=cos(q),S=sin(q),X=t.map((v,i)=>(v*C-y[i]*S)*k),Y=t.map((v,i)=>(y[i]*C+v*S)*k);if(k<.02)continue;
    quad(Q0,[0,1,2].map(i=>e[i]+Y[i]*.40),X,Y,r.c,1,6,n%3===1?1:0);
