@@ -117,7 +117,7 @@ const vlStep=dt=>{if(W.cave||!G_().vl)return;let i=-1;VL.forEach((v,k)=>{if(vOk(
  if(cm&&!DL&&!hlt&&me.st!=='dead'&&!SV.hs.vlg&&(vlM.w=(vlM.w||0)+dt)>10&&st_('vlg')){const w=VTL[RGi][i];say([[w,'Le village est libre, mais regarde-le… La forge est en ruine, et le marchand n\'a plus qu\'un étal.'],['h','Ça se répare ?'],[w,'Avec des pièces, oui. Va voir la forge et le marchand. Quand tout sera debout, on rallumera les lanternes.']]);return}
  if(vFet(i)&&nuit()&&!vAs(i)){if((vlM.t-=dt)<0){vlM.t=.27;if(!hlt)vNote(v,wDm(v))}if(cm&&me.hp<mxH()&&wDm(v)<13&&me.st!=='dead'){me.hp=min(mxH(),me.hp+dt*5);hpUI()}}};
 // --- dessin
-const vlDraw=dt=>{const V=G_().vl;if(!V||W.cave)return;const vis=(x,z,m=0)=>abs(x-cx)<15+m&&z-cz>-23-m&&z-cz<11+m;VL.forEach((v,i)=>{if(abs(v.x-cx)>38||abs(v.z-cz)>42)return;const o=V[i],nt=nuit(),fe=vFet(i)&&nt,as=vAs(i),[X,Z]=VFO[RGi][i];
+const vlDraw=dt=>{const V=G_().vl;if(!V||W.cave)return;const vis=(x,z,m=0)=>abs(x-cx)<15+m+vW&&z-cz>-23-m-vW&&z-cz<11+m+vW;VL.forEach((v,i)=>{if(abs(v.x-cx)>38+vW||abs(v.z-cz)>42+vW)return;const o=V[i],nt=nuit(),fe=vFet(i)&&nt,as=vAs(i),[X,Z]=VFO[RGi][i];
  // village pris : fumées sombres et braises
  if(!vOk(i)||as||vB('f',i)===2||vB('m',i)===2){const L=as||!vOk(i)?[[X,Z],[v.x+8,v.z-6],[v.x-8,v.z+4]]:[...(vB('f',i)===2?[[X,Z]]:[]),...(vB('m',i)===2&&o.st[0]?[o.st[0]]:[])];for(const[x,z]of L)if(vis(x,z,3)&&!paused&&Math.random()<dt*7)P({x:x+rnd(1.2,-1.2),y:rnd(1.2,.3),z:z+rnd(.8,-.8),vx:rnd(.5,-.2),vy:rnd(2.2,1.2),vz:0,dr:.4,d:rnd(1.5,.9),s0:.07,s1:.02,k:4,c:as?[1,.45,.12]:[1,.35,.10]})}
  if(!vOk(i))return;

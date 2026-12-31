@@ -263,3 +263,7 @@ body.film :is(#gs,#hd2,#hb,#hp,#sy,#cb,#mn,.b,#zp,#zb,#zm,#zc,#tip,#tu,#kf,#sd,#
 #fs{position:fixed;z-index:12;left:0;right:0;bottom:calc(9vh + 16px);display:none;justify-content:center;padding:0 24px;pointer-events:none;text-align:center}body.film #fs{display:flex}#fs p{margin:0;max-width:30em;font-size:clamp(17px,2.3vw,23px);font-weight:600;line-height:1.35;color:#fff;-webkit-text-stroke:5px #0b0f1e;paint-order:stroke fill;text-wrap:balance;animation:pr_ .5s both}#fs b{display:block;font-size:.8em;margin-bottom:2px}
 #fk{position:fixed;z-index:13;display:none;right:calc(var(--sr,0px) + 14px);top:calc(var(--st,0px) + 9vh + 10px);min-height:44px;padding:0 16px;background:#0b0f1ecc;color:#fff;border:0;font:600 15px/1 var(--d,sans-serif)}body.film #fk{display:block}@media(orientation:portrait){body.film::before,body.film::after{height:11vh}#fs{bottom:calc(11vh + 18px)}#fk{top:calc(var(--st,0px) + 11vh + 10px)}}
 #pr.f{transition-duration:.35s}
+
+/* bouton de vue, à gauche de la pause */
+#vu{position:fixed;top:calc(var(--st) + 56px);right:calc(var(--sr) + 122px);width:42px;height:42px;display:grid;place-items:center;background:#17111fc0;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%)}#vu svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+body:has(:is(#me,#sg,#sp,#sr,#sz,#sx,#so,#sa,#rs,#pk,#pa,#sc,#dl,#pb,#oj).on) #vu,body.cin #vu,body.fly #vu,body.film #vu{visibility:hidden}

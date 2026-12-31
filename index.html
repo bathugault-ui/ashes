@@ -12,6 +12,7 @@
 <div id="hd2"><div id="hp"><div id="hb"></div></div><div id="pg"><span id="lv"></span><i><u id="xb"></u></i><span id="co"></span></div><span id="wv"></span><span id="sl"></span><div id="bx"></div><div id="an"><b id="an_t"></b><ol id="an_l"></ol></div><div id="zb"><canvas id="zm" width="248" height="172"></canvas><div id="wt" style="display:none"></div><div id="zi"></div><div id="zc"></div><div id="ze"></div></div></div>
 <div id="sy"><span id="sl2"></span><i><u></u></i></div><div id="bo"><span id="bn"></span><div id="bh0"><div id="bh"></div></div></div><div id="cb"></div><div id="st"><div id="kn"></div></div><div id="tip"></div>
 <div id="kf"></div><div id="fm" role="status"></div><div id="bz"></div><button id="mn" aria-label="Pause"><svg viewBox="0 0 32 32"><path d="M11 6v20M21 6v20"/></svg></button>
+<button id="vu" aria-label="Changer de vue" style="display:none"><svg viewBox="0 0 32 32"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16z"/><circle cx="16" cy="16" r="4"/></svg></button>
 <button class="b" id="bu"><span>Ultime</span></button><button class="b" id="bs"><span>Chaîne</span></button><button class="b" id="bh2" style="display:none" aria-label="Potion de soin"></button><div id="zp" style="display:none"><i></i><img alt=""><span></span></div><button class="b hid" id="bw" aria-label="Monter sur le loup"><svg viewBox="0 0 32 32"><path d="M5 5l6 5h10l6-5 1 12-6 7-3 4h-6l-3-4-6-7zM11 16l3 2M21 16l-3 2M14 24h4"/></svg><span>Shio</span></button><button class="b" id="bp"><svg viewBox="0 0 32 32"><path d="M16 3 5 7v8c0 7 5 11 11 14 6-3 11-7 11-14V7zM16 9v14"/></svg>Parer</button><button class="b" id="bd"><svg viewBox="0 0 32 32"><path d="m5 7 9 9-9 9M16 7l9 9-9 9"/></svg>Dash</button><button class="b" id="ba">Trancher</button>
 <div id="tu"></div><button id="tx">Passer</button><button id="te">Terminer l'essai</button><div id="ud"></div><div id="bk"></div>
 
@@ -51,7 +52,7 @@
 <script src="rin.js"></script>
 <script src="ressac.js"></script>
 <script src="arene.js"></script><script src="audio.js"></script>
-<script src="jeu.js"></script>
+<script src="dos.js"></script><script src="jeu.js"></script>
 <script>
 // garde le jeu sur le téléphone ; une nouvelle version se charge seule tant qu'on est au menu
 if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&phase==='menu')location.reload()});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}
