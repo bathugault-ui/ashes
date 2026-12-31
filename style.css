@@ -255,3 +255,6 @@ body.fly::before,body.fly::after{height:7vh}
 #bp.eau{border-color:#7fd0ff;color:#d5f0ff}
 #bp.mar{background:#15557fe0}
 .svd{max-width:560px;margin:0 auto;padding-bottom:20px}.svd p{margin:4px 0 10px;font-size:16px;font-weight:600;line-height:1.35}.svd textarea{display:block;width:100%;margin:8px 0;padding:10px;font:600 16px/1.3 var(--t,sans-serif);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:0;resize:none;-webkit-user-select:text;user-select:text;touch-action:auto}.svd textarea[hidden]{display:none}.svd #v_m:empty{margin:0}
+#pr{position:fixed;inset:0;z-index:70;background:#07060b;color:#f3ead8;display:flex;align-items:center;justify-content:center;padding:0 32px;text-align:center;opacity:0;pointer-events:none;transition:opacity .5s}#pr.on{opacity:1;pointer-events:auto}#pr.w{background:#f7f4ee;color:#1c1a22;transition:opacity 1.1s}#pr.out{opacity:0;pointer-events:none}
+#pr p{font-size:clamp(20px,5.4vw,30px);line-height:1.35;max-width:22em;margin:0;text-wrap:balance;animation:pr_ .7s both}@keyframes pr_{from{opacity:0}}
+body.pro :is(#hd2 .pw,#zm,#mn,#cb,#kf,#sd){visibility:hidden}.b.pls{animation:pls .7s infinite alternate}@keyframes pls{to{box-shadow:0 0 0 12px #ffffff40}}

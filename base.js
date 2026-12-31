@@ -8,3 +8,5 @@ const part=(M,g,x,y,z,sx,sy,sz,col,pat=0,rx=0,ry=0,rz=0)=>{
 const seg=(M,a,b,r,c,pat=0)=>{const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=hypot(...d)||.001;part(M,CYL,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,r,l,r,c,pat,Math.acos(clamp(d[1]/l,-1,1)),atan2(d[0],d[2]))};
 const sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},vadd=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],vsub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],vmix=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
 const PA=0,PAS=0,ADR=[],anPass=()=>{},tmShadow=VP=>persoShadow(VP),tmDraw=(V,SM,ol)=>persoDraw(V,SM,ol);
+// état du début jouable et de la rencontre avec Rin (lu partout)
+const PRO={on:0,st:'',t:0,w:-1,h:0,cut:0,k:null,mu:'',sv:'',pr:0,go:0},RI={on:0,st:''};

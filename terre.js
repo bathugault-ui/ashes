@@ -2,7 +2,7 @@
 const TCO={ro:[vcRo,mRo,sPi],ro2:[vcRo2,mRo2,sPi2],so:[vcVe[0],mNe,sMo[1]],so2:[vcVe[1],mNe2,sMo[0]]},OSC=H('#efe6d0'),OSD=H('#cfc3a8');
 const tTpls=()=>{
  // vallée
- const brins=(k,n,cs,h0,h1,R,ep)=>wTpl(k,6,i=>{for(let j=0;j<n;j++){const a=sr(6.28),r=R*sqrt(sr()),h=sr(h1,h0),t=sr(.30,-.30);S(LCO,sin(a)*r,0,cos(a)*r*.8,.095,h,.075,cs[(i+j)%cs.length],7,t,0,-t*.8);if(ep&&j%3===0)S(LSP,sin(a)*r-sin(-t*.8)*h,h*.97,cos(a)*r*.8+sin(t)*h,.075,.20,.075,ep[j%ep.length],7,t)}});
+ const brins=(k,n,cs,h0,h1,R,ep)=>wTpl(k,6,i=>{for(let j=0;j<5;j++){const a=j*1.257+sr(.6),r=j?R*.55:0;S(LGR,sin(a)*r,0,cos(a)*r*.8,sr(1.25,.95),sr(h1,h0)*.92,sr(1.25,.95),cs[(i+j)%cs.length],14,0,sr(6))}if(ep)for(let j=0;j<n;j+=3){const a=sr(6.28),r=R*sqrt(sr()),h=sr(h1,h0),t=sr(.30,-.30);S(LCO,sin(a)*r,0,cos(a)*r*.8,.095,h,.075,cs[(i+j)%cs.length],7,t,0,-t*.8);if(ep&&j%3===0)S(LSP,sin(a)*r-sin(-t*.8)*h,h*.97,cos(a)*r*.8+sin(t)*h,.075,.20,.075,ep[j%ep.length],7,t)}});
  brins('hherb',24,[H('#5f9a3e'),H('#86bb4e'),H('#4d8638'),H('#a4cc5c')],.55,1.10,1.35);
  brins('susuki',20,[H('#c8a85a'),H('#b8934a'),H('#8fae4e')],.8,1.40,1.15,[H('#f8ecd0'),H('#f0dcb0')]);
  wTpl('foug',5,i=>{for(let k=0;k<9;k++){const a=k*.698+sr(.2);for(let q=0;q<3;q++){const r=.22+q*.24;S(LSP,sin(a)*r,.18+.16*sin(q*1.2+.5)-(q>1?.06:0),cos(a)*r,.15-q*.03,.035,.24,[H('#3f7a3a'),H('#5a9a44'),H('#4a8a3e')][(k+q)%3],7,q*.28-.35,a)}}});
@@ -15,7 +15,7 @@ const tTpls=()=>{
  const lp=(k,c,c2,top)=>wTpl(k,2,i=>{S(LCY,0,.10,0,.30,.20,.30,c,5);S(LCY,0,.42,0,.13,.5,.13,c2,5);S(BOX,0,.78,0,.34,.28,.34,[1,.66,.26],.8);S(CON,0,.90,0,.42,.30,.42,c,5,0,.78);if(top)S(LSP,0,1.10,0,.24,.10,.24,top,7)});lp('lanpi',STO,STO2,vcVe[0]);lp('lanpn',mRo,mRo2,mNe);lp('lanpm',sPi,sPi2,sMo[1]);
  wTpl('foin',3,()=>{S(LCY,0,.55,0,.85,1.1,.85,H('#e0bf62'),7);S(CON,0,1.05,0,.95,.75,.95,H('#cfa548'),7);S(LCY,0,.62,0,.88,.10,.88,vcT,4)});
  wTpl('pfl',8,i=>{if(i<3){for(let k=0;k<3;k++)S(LSP,sr(.35,-.35),.06,sr(.25,-.25),sr(.20,.10),.10,sr(.16,.09),k&1?vcRo:vcRo2,5,0,sr(6))}else{const c=[H('#ffd84a'),H('#ff8fb0'),H('#ffffff'),H('#7fa8ff'),H('#ff6a4a')][i-3];for(let k=0;k<5;k++){const x=sr(.45,-.45),z=sr(.35,-.35),h=sr(.30,.18);S(LCY,x,h/2,z,.02,h,.02,vcVe[2],7);S(LSP,x,h,z,.10,.06,.10,c,7);S(LSP,x,h+.04,z,.04,.03,.04,AU,7)}}});
- wTpl('pfn',6,i=>{if(i<3)for(let k=0;k<3;k++)S(LSP,sr(.4,-.4),.05,sr(.3,-.3),sr(.22,.10),.12,sr(.18,.09),k?mRo2:mNe,k?5:7,0,sr(6));else for(let k=0;k<5;k++){const x=sr(.4,-.4),z=sr(.3,-.3);S(LCO,x,0,z,.05,sr(.42,.25),.04,H('#8fa8c8'),7,sr(.3,-.3),0,sr(.3,-.3))}});
+ wTpl('pfn',6,i=>{if(i<3)for(let k=0;k<3;k++)S(LSP,sr(.4,-.4),.05,sr(.3,-.3),sr(.22,.10),.12,sr(.18,.09),k?mRo2:mNe,k?5:7,0,sr(6));else for(let k=0;k<5;k++){const x=sr(.4,-.4),z=sr(.3,-.3);if(k<2)S(LGR,x,0,z,.6,sr(.46,.30),.55,H('#a4bad4'),14,0,sr(6))}});
  wTpl('pfm',6,i=>{if(i<2)for(let k=0;k<3;k++)S(LSP,sr(.4,-.4),.05,sr(.3,-.3),sr(.20,.10),.10,sr(.16,.09),k&1?sPi:sPi2,5,0,sr(6));else for(let k=0;k<4;k++){const x=sr(.45,-.45),z=sr(.3,-.3),h=sr(.34,.16);S(LCY,x,h/2,z,.045,h,.045,H('#e6d6d8'),0);S(LSP,x,h,z,.17,.11,.17,[H('#e8564e'),H('#9a5ad0'),H('#ff8a72')][(i+k)%3],7);S(LSP,x+.05,h+.08,z+.05,.035,.025,.035,H('#ffe8d8'),0)}});
  // montagne
  brins('hgivre',22,[H('#d8e4f4'),H('#b9a986'),H('#c8d4ea'),H('#a8946c')],.45,1.0,1.3);

@@ -15,7 +15,7 @@ float de=1.;if(dis>0.){float k=n3(bp*9.)*.6+n3(bp*23.)*.4;de=k-dis*1.15+.02;if(d
 if(ghost>0.){float f=1.-abs(dot(normalize(N),normalize(eye-w)));float a=ghost*(.45+.55*smoothstep(.2,.95,f));vec3 g=mix(c*.75+tint*.22,tint*.95+.08,smoothstep(.25,.95,f)*.75);o=vec4(g*a,a);return;}
 if(ol>0.){o=vec4(c*${GF((1-RG.contourNoir))}+vec3(.010,.009,.018),1.);return;}
 vec3 v=normalize(eye-w),n0=normalize(N),nT=texture(nt,uv,1.6).rgb*2.-1.,n1=TR*nT,n=dot(n1,n1)>1e-6?normalize(mix(n0,normalize(n1),${GF(RG.relief)})):n0;
-vec3 q=sp.xyz*.5+.5;float S=1.;if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.&&q.z<1.){float t=1./2048.;S=0.;for(int i=0;i<4;i++)S+=texture(sh,vec3(q.xy+(vec2(i&1,i>>1)*1.4-.7)*t,q.z-.0022));S*=.25;}S=smoothstep(.42,.58,S);
+vec3 q=sp.xyz*.5+.5;float S=1.;if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.&&q.z<1.){float t=1./2048.;S=0.;for(int i=0;i<4;i++)S+=texture(sh,vec3(q.xy+(vec2(i&1,i>>1)*1.4-.7)*t,q.z-.0022));S*=.25;}S=smoothstep(.42,.58,S)*nuage(w);
 // deux tons nets : lumière, ombre colorée
 bool skin=c.r>.52&&c.r>c.g*1.03&&c.g>c.b*.985&&c.g>.40;float nl=dot(n,sun),lit=ea(.02,nl)*S;c=max(c,vec3(.050,.050,.062));
 vec3 som=skin?vec3(.90,.70,.72):${GF(RG.ombrePerso)};vec3 r=c*mix(som,vec3(${GF(RG.jourPerso)}),lit);if(!skin)r+=(1.-lit)*vec3(.012,.012,.030);

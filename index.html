@@ -46,8 +46,11 @@
 <script src="roi.js"></script>
 <script src="loup.js"></script>
 <script src="maitres.js"></script>
+<script src="prologue.js"></script>
+<script src="rin.js"></script>
 <script src="ressac.js"></script>
-<script src="arene.js"></script><script src="jeu.js"></script>
+<script src="arene.js"></script><script src="audio.js"></script>
+<script src="jeu.js"></script>
 <script>
 // garde le jeu sur le téléphone ; une nouvelle version se charge seule tant qu'on est au menu
 if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&phase==='menu')location.reload()});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}

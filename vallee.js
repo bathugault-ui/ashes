@@ -20,16 +20,18 @@ W.esp=[[-36,24],[-44,34],[-50,28],[-40,20],[-33,30],[-46,22],[-38,36.4],[-72,-24
 W.lts=[];
 // --- décor
 const vcNo=H('#1c1724'),vcT=H('#6a4632'),vcT2=H('#50352a'),vcPi=[H('#f49ab4'),H('#ffc2d2'),H('#e87c9c')],vcVe=[H('#4f8a3e'),H('#6aa548'),H('#3a6e38')],vcPin=[H('#2f6b4c'),H('#3d8058'),H('#255a42')],vcOr=[H('#e0662c'),H('#f08c34'),H('#c4401f')],vcRo=H('#7d7a88'),vcRo2=H('#9693a0'),vcMu=H('#efe6d2'),vcTo=H('#3c4a66'),vcTo2=H('#4e5e80'),vcPa=H('#d8b26a');
-const boule=(x,y,z,r,c)=>S(LSP,x,y,z,r,r*.78,r,c,7);
+const boule=(x,y,z,r,c)=>S(LSP,x,y,z,r,r*.78,r,c,7),
+ feui=(x,y,z,r,c)=>S(LFE,x,y,z,r,r*.80,r,c,13,sr(.25,-.25),sr(6),sr(.25,-.25)),sapE=(y,r,h,c)=>S(LSA,0,y,0,r,h,r,c,13,0,sr(6));
 const wTpls=()=>{
- wTpl('herbe',7,i=>{const n=4+(i%3);for(let k=0;k<n;k++)S(LCO,sr(.32,-.32),.0+.17,sr(.22,-.22),.055,sr(.42,.26),.055,[H('#5f9a3e'),H('#79b04a'),H('#4d8638')][k%3],7,sr(.35,-.35),sr(6),sr(.35,-.35))});
+ wTpl('herbe',7,i=>{for(let k=0;k<2+(i&1);k++)S(LGR,sr(.45,-.45),0,sr(.40,-.40),sr(.62,.5),sr(.50,.34),sr(.62,.5),[H('#6fae45'),H('#86c052'),H('#5b9a3f')][(i+k)%3],14,0,sr(6))});
+ wTpl('hfin',8,i=>S(LGR,0,0,0,sr(.80,.62),sr(.50,.32),sr(.80,.62),[H('#74b948'),H('#93d058'),H('#62a83f'),H('#82c64c')][i%4],14,0,sr(6)));
  wTpl('fleur',5,i=>{const c=[H('#ffffff'),H('#ffd84a'),H('#ff8fb0'),H('#b79cff'),H('#ffffff')][i];for(let k=0;k<4;k++){const x=sr(.4,-.4),z=sr(.3,-.3),h=sr(.32,.2);S(LCY,x,h/2,z,.018,h,.018,vcVe[2],7);S(LSP,x,h,z,.075,.05,.075,c,7);S(LSP,x,h+.03,z,.03,.03,.03,AU,7)}});
- const feu=(n,h,R,c,t=.17)=>{const a=sr(.4,-.4);beam([0,0,0],[a,h*.62,0],t,vcT,4);for(const s of[-1,1])beam([a*.8,h*.5,0],[a+s*R*.6,h*.88,sr(.4,-.4)],t*.55,vcT2,4);for(let i=0;i<n;i++){const g=i/n*TAU+sr(.5),r=i?R*sr(.95,.5):0;boule(a+sin(g)*r,h+sr(.5,-.25)+(i?0:.45),cos(g)*r*.85,sr(1.05,.72)*R*.62,c[i%3])}};
+ const feu=(n,h,R,c,t=.17)=>{const a=sr(.4,-.4);beam([0,0,0],[a,h*.62,0],t,vcT,4);for(const s of[-1,1])beam([a*.8,h*.5,0],[a+s*R*.6,h*.88,sr(.4,-.4)],t*.55,vcT2,4);for(let i=0;i<n;i++){const g=i/n*TAU+sr(.5),r=i?R*sr(.95,.5):0;feui(a+sin(g)*r,h+sr(.5,-.25)+(i?0:.45),cos(g)*r*.85,sr(1.05,.72)*R*.60,c[i%3])}};
  wTpl('sakura',4,()=>feu(8,sr(3.5,2.9),sr(1.7,1.35),vcPi));wTpl('erable',4,()=>feu(8,sr(3.4,2.8),sr(1.6,1.3),vcOr));wTpl('chene',4,()=>feu(8,sr(3.7,3.0),sr(1.8,1.4),vcVe,.2));
- wTpl('pin',4,()=>{const h=sr(4.4,3.5);S(LCY,0,h*.35,0,.17,h*.7,.17,vcT2,4);for(let k=0;k<4;k++){const r=1.35-k*.27;S(CON,0,h*.30+k*h*.19,0,r,h*.34,r,vcPin[k%3],7,0,sr(6))}});
+ wTpl('pin',4,()=>{const h=sr(4.4,3.5);S(LCY,0,h*.35,0,.17,h*.7,.17,vcT2,4);for(let k=0;k<4;k++){const r=1.35-k*.27;sapE(h*.26+k*h*.19,r*1.06,h*.36,vcPin[k%3])}});
  wTpl('bambou',6,()=>{const n=4+floor(sr(2.99));for(let i=0;i<n;i++){const x=sr(.9,-.9),z=sr(.8,-.8),h=sr(5.4,3.8),a=sr(.09,-.09);S(LCY,x,h/2,z,.075,h,.075,i%3?H('#7cab45'):H('#94bd55'),0,0,0,a);for(let k=1;k<4;k+=2)S(LCY,x-sin(a)*(k*h/4-h/2),k*h/4,z,.092,.05,.092,H('#4d7a30'));for(let k=0;k<2;k++)S(LSP,x-sin(a)*h/2+sr(.6,-.6),h-sr(1.7),z+sr(.4,-.4),.62,.13,.26,vcVe[k],7,0,sr(6),sr(.5,-.5))}});
  wTpl('roche',5,i=>{const s=sr(.8,.45);S(LSP,0,s*.42,0,s*1.15,s*.8,s,vcRo,5,sr(.3),sr(6));if(i&1)S(LSP,s*.9,s*.2,s*.3,s*.55,s*.42,s*.5,vcRo2,5,0,sr(6));S(LSP,-s*.1,s*.95,-.05,s*.6,s*.2,s*.5,vcVe[0],7)});
- wTpl('buis',4,i=>{for(let k=0;k<3;k++)boule(sr(.5,-.5),.28,sr(.35,-.35),sr(.55,.38),vcVe[(i+k)%3]);if(i>1)for(let k=0;k<5;k++)S(LSP,sr(.6,-.6),sr(.62,.4),sr(.5,-.1),.07,.07,.07,i===2?vcPi[1]:H('#ffd84a'),7)});
+ wTpl('buis',4,i=>{for(let k=0;k<3;k++)feui(sr(.5,-.5),.28,sr(.35,-.35),sr(.55,.40),vcVe[(i+k)%3]);if(i>1)for(let k=0;k<5;k++)S(LSP,sr(.6,-.6),sr(.62,.4),sr(.5,-.1),.07,.07,.07,i===2?vcPi[1]:H('#ffd84a'),7)});
  wTpl('nenu',3,()=>{for(let k=0;k<4;k++){const x=sr(1,-1),z=sr(.8,-.8);S(LCY,x,.05,z,sr(.36,.22),.03,sr(.36,.22),vcVe[k%3],0);if(!k)for(let a=0;a<5;a++)S(LSP,x+sin(a*1.257)*.09,.14,z+cos(a*1.257)*.09,.07,.12,.07,vcPi[1],7)}})};
 const torii=(x,z,ry,s=1,c=LQ)=>{const C=cos(ry),N=sin(ry),A=(g,a,y,b,sx,sy,sz,col,p,rz=0)=>S(g,x+(a*C+b*N)*s,y*s,z+(-a*N+b*C)*s,sx*s,sy*s,sz*s,col,p,0,ry,rz);for(const k of[-1,1]){A(CYL,k*1.6,1.7,0,.17,3.4,.17,c,4);A(CYL,k*1.6,.22,0,.26,.44,.26,INK,5)}A(BOX,0,2.55,0,3.9,.2,.2,c,4);A(BOX,0,3.3,0,4.7,.24,.32,c,4);A(BOX,0,3.5,0,5.1,.15,.42,INK,4);A(BOX,0,2.95,.02,.42,.5,.12,AU,2.05);return[[x-1.6*C*s,z+1.6*N*s,.3*s],[x+1.6*C*s,z-1.6*N*s,.3*s]]};
 const toroW=(x,z)=>{S(CYL,x,.09,z,.42,.18,.42,STO,5);S(CYL,x,.62,z,.16,.95,.16,STO2,5);S(CYL,x,1.14,z,.34,.12,.34,STO,5);S(BOX,x,1.40,z,.36,.40,.36,[1,.62,.22],.85);S(CON,x,1.80,z,.56,.36,.56,STO2,5);S(SPH,x,2.04,z,.10,.13,.10,STO,5)};

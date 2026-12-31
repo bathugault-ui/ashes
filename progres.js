@@ -5,7 +5,7 @@ SV.zo=1;
 // version de Baptiste : essai de la forteresse avant les trois sceaux (mettre 0 avant de partager le jeu)
 const KTEST=1;
 
-let SVX=0;const save=()=>{if(SVX)return;try{localStorage.dj_save=JSON.stringify(SV)}catch{}};
+let SVX=0;const save=()=>{if(SVX||PRO.on)return;try{localStorage.dj_save=JSON.stringify(SV)}catch{}};
 const LVX=l=>(l-1)*(110+98*(l-1));
 // ancien barème : on garde le niveau déjà atteint
 if(!SV.xv){SV.xv=1;const O=l=>30*(l-1)*(l+2);let l=1;while(l<20&&SV.xp>=O(l+1))l++;const f=l<20?Math.min(.98,(SV.xp-O(l))/(O(l+1)-O(l))):0;SV.xp=Math.round(LVX(l)+f*(LVX(l+1)-LVX(l)))}
@@ -33,6 +33,6 @@ const loot=e=>{if(phase==='train'||ARE)return;SV.km[KL.k]++;wpCheck();SV.xp+=Mat
  const[n,v]=COV[e.k]||[0,0];for(let i=0;i<n;i++){const g=rnd(TAU),q=rnd(4.5,1.5);COIN.push({x:e.x,y:1.1,z:e.z,vx:sin(g)*q,vz:cos(g)*q,vy:rnd(6,3),t:0,v:max(1,Math.round(v*(1+.15*rk()+gSum('co'))+rnd(.5,-.5))),r:rnd(6)})}
  if(has(KL.k==='ch'?'ch5':'ar5')&&KL.k!=='bl'&&me.st!=='dead'){me.hp=min(mxH(),me.hp+5);hpUI();P({x:me.x,y:1.6,z:me.z,vy:1.4,d:.6,s0:.3,s1:.5,k:6,e:8,c:[.5,1,.45],hold:1})}
  save();pgUI()};
-const stepCoins=dt=>{for(const c of COIN){c.t+=dt;if(c.t<.55){c.vy-=20*dt;c.x+=c.vx*dt;c.z+=c.vz*dt;c.y+=c.vy*dt;if(c.y<.16){c.y=.16;c.vy*=-.4;c.vx*=.6;c.vz*=.6}}else{const dx=me.x-c.x,dy=1.2-c.y,dz=me.z-c.z,l=hypot(dx,dy,dz)||.01,v=(6+(c.t-.55)*34)*dt;if(l<v+.4){c.t=99;if(ZON){Z.co+=c.v*(Z.md===3?2:1);bagUI()}else SV.co+=c.v;SFX.zip(.12);tone(880+rnd(260),1500,.06,.10,'triangle');pgUI()}else{c.x+=dx/l*v;c.y+=dy/l*v;c.z+=dz/l*v}}}if(COIN.some(c=>c.t>90)){COIN=COIN.filter(c=>c.t<90);if(!COIN.length)save()}};
+const stepCoins=dt=>{for(const c of COIN){c.t+=dt;if(c.t<.55){c.vy-=20*dt;c.x+=c.vx*dt;c.z+=c.vz*dt;c.y+=c.vy*dt;if(c.y<.16){c.y=.16;c.vy*=-.4;c.vx*=.6;c.vz*=.6}}else{const dx=me.x-c.x,dy=1.2-c.y,dz=me.z-c.z,l=hypot(dx,dy,dz)||.01,v=(6+(c.t-.55)*34)*dt;if(l<v+.4){c.t=99;if(ZON){Z.co+=c.v*(Z.md===3?2:1);bagUI()}else SV.co+=c.v;sfCoin();pgUI()}else{c.x+=dx/l*v;c.y+=dy/l*v;c.z+=dz/l*v}}}if(COIN.some(c=>c.t>90)){COIN=COIN.filter(c=>c.t<90);if(!COIN.length)save()}};
 const drawCoins=()=>{for(const c of COIN){part(trs(c.x,c.y,c.z,PI/2,0,c.r+T*7),CYL,0,0,0,.13,.035,.13,AU,2.05);if((c.r*10|0)%3===0)quad(Q1,[c.x,.045,c.z],[.24,0,0],[0,0,.24],[1,.7,.2],.35,0)}};
 const pgUI=()=>{const l=lvl(),a=LVX(l),b=LVX(l+1);$('co').textContent=SV.co;$('lv').textContent='Niv. '+l;$('xb').style.transform='scaleX('+clamp((SV.xp-a)/(b-a),0,1)+')'};
